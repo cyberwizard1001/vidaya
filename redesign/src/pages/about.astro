@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import services from '../data/services.json';
+import { link } from '../lib/link';
 ---
 <Layout current="/about" title="About" description="Vidaya Technology & Management — an IT services and consulting organization in Coimbatore, teaching, consulting and researching toward community growth.">
   <!-- editorial masthead: byline + oversized lead -->
@@ -50,8 +51,8 @@ import services from '../data/services.json';
     <div class="ed-cta" data-anim>
       <h2 class="ed-cta__title">A first Python class, an AI lab, an Agile rollout — wherever you're starting, tell us where you want to get to.</h2>
       <div class="ed-cta__actions">
-        <a href="/contact" class="btn btn--blue">Talk to a mentor →</a>
-        <a href="/courses" class="btn btn--ghost">Browse courses</a>
+        <a href={link('/contact')} class="btn btn--blue">Talk to a mentor →</a>
+        <a href={link('/courses')} class="btn btn--ghost">Browse courses</a>
       </div>
     </div>
   </section>

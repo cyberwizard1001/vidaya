@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://vidayatechnology.example',
+  site: 'https://cyberwizard1001.github.io',
+  base: '/vidaya',
 });

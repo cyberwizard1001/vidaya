@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import research from '../data/research.json';
+import { link } from '../lib/link';
 
 const stages = ['Proposal', 'Funding', 'Research', 'Patent'];
 ---
@@ -59,7 +60,7 @@ const stages = ['Proposal', 'Funding', 'Research', 'Patent'];
         <h2 class="res-cta__title">Have a research idea or an MoU in mind?</h2>
         <p class="res-cta__d">From proposal writing to patents and academic–industry tie-ups, we'll help you shape it into something fundable.</p>
       </div>
-      <a href="/contact" class="btn btn--blue">Talk to us →</a>
+      <a href={link('/contact')} class="btn btn--blue">Talk to us →</a>
     </div>
   </section>
 </Layout>

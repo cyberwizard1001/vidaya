@@ -1,9 +1,10 @@
 ---
 // one scannable ledger row for a flagship track
+import { link } from '../lib/link';
 const { course, live } = Astro.props;
 const metaBits = Object.entries(course.meta).slice(0, 2).map(([k, v]) => v);
 ---
-<a class="row ledger" href={`/courses/${course.slug}`} data-anim>
+<a class="row ledger" href={link(`/courses/${course.slug}`)} data-anim>
   <div class="row__body">
     <div class="row__head">
       <span class="row__domain">{course.domain}</span>

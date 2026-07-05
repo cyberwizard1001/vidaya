@@ -4,6 +4,7 @@ import CourseRow from './CourseRow.astro';
 import courses from '../data/courses.json';
 import services from '../data/services.json';
 import live from '../data/live-courses.json';
+import { link } from '../lib/link';
 const { art = false } = Astro.props;
 ---
 <!-- Flagship courses -->
@@ -54,7 +55,7 @@ const { art = false } = Astro.props;
             </div>
           </div>
         ))}
-        <a href="/courses" class="link live__all">See all courses &amp; flagship tracks →</a>
+        <a href={link('/courses')} class="link live__all">See all courses &amp; flagship tracks →</a>
       </div>
     </div>
   </div>
@@ -67,8 +68,8 @@ const { art = false } = Astro.props;
       <h2 class="cta__title">Not sure which course fits you?</h2>
       <p class="cta__lede">Tell us your background and where you want to go — a mentor will help you pick the right track. We usually reply within a working day.</p>
       <div class="cta__actions">
-        <a href="/contact" class="btn btn--onlight">Talk to a mentor →</a>
-        <a href="/courses" class="btn btn--onflood">Browse courses</a>
+        <a href={link('/contact')} class="btn btn--onlight">Talk to a mentor →</a>
+        <a href={link('/courses')} class="btn btn--onflood">Browse courses</a>
       </div>
     </div>
   </div>

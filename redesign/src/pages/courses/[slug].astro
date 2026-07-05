@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import courses from '../../data/courses.json';
+import { link } from '../../lib/link';
 
 export function getStaticPaths() {
   return courses.map((c) => ({ params: { slug: c.slug }, props: { course: c } }));
@@ -16,8 +17,8 @@ const needs = (s) => typeof s === 'string' && s.includes('[NEEDS');
         <h1 class="ph__title" data-anim style="--d:60ms">{course.title}</h1>
         <p class="ph__kicker" data-anim style="--d:120ms">{course.kicker}</p>
         <div class="ph__actions" data-anim style="--d:180ms">
-          <a href="/contact" class="btn btn--blue">Enroll — {course.title} →</a>
-          <a href="/courses" class="link">← All courses</a>
+          <a href={link('/contact')} class="btn btn--blue">Enroll — {course.title} →</a>
+          <a href={link('/courses')} class="link">← All courses</a>
         </div>
       </div>
     </div>
@@ -81,7 +82,7 @@ const needs = (s) => typeof s === 'string' && s.includes('[NEEDS');
               ? <p class="needs">{course.prerequisites}</p>
               : <p class="card__pretext">{course.prerequisites}</p>}
           </div>
-          <a href="/contact" class="btn btn--blue card__cta">Enroll now →</a>
+          <a href={link('/contact')} class="btn btn--blue card__cta">Enroll now →</a>
           <p class="card__note">Talk to a mentor first — reply within a working day.</p>
         </div>
       </aside>

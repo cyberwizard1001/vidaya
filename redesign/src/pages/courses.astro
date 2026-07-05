@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import courses from '../data/courses.json';
 import live from '../data/live-courses.json';
+import { link } from '../lib/link';
 
 // derive the tally from real data
 const flagshipCount = String(courses.length).padStart(2, '0');
@@ -33,7 +34,7 @@ const cheapest = live
     <ol class="index">
       {courses.map((c) => (
         <li>
-          <a class="entry" href={`/courses/${c.slug}`} data-anim>
+          <a class="entry" href={link(`/courses/${c.slug}`)} data-anim>
             <span class="entry__num">{c.index}</span>
             <div class="entry__main">
               <span class="entry__domain">{c.domain}</span>
@@ -81,7 +82,7 @@ const cheapest = live
       <div>
         <h2 class="cat-cta__title">Tell us your background — a mentor will help you pick the right track.</h2>
       </div>
-      <a href="/contact" class="btn btn--blue">Talk to a mentor →</a>
+      <a href={link('/contact')} class="btn btn--blue">Talk to a mentor →</a>
     </div>
   </section>
 </Layout>

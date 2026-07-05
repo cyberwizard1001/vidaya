@@ -1,5 +1,6 @@
 ---
 import LedgerArt from './LedgerArt.astro';
+import { link } from '../lib/link';
 const { art = false } = Astro.props;
 ---
 <section class={`hero${art ? ' hero--art' : ''}`}>
@@ -8,8 +9,8 @@ const { art = false } = Astro.props;
       <h1 class="hero__title" data-anim>Upskill into the work that actually <span class="hero__pays">pays<span class="hero__dot">.</span></span></h1>
       <p class="hero__lede" data-anim style="--d:120ms">Industry-focused training in Software, AI &amp; IT — live classes, hands-on projects, and mentors who help you move past theory into real skill.</p>
       <div class="hero__cta" data-anim style="--d:180ms">
-        <a href="/courses" class="btn btn--blue">Explore courses →</a>
-        <a href="/contact" class="btn btn--ghost">Talk to a mentor</a>
+        <a href={link('/courses')} class="btn btn--blue">Explore courses →</a>
+        <a href={link('/contact')} class="btn btn--ghost">Talk to a mentor</a>
       </div>
       <p class="hero__note" data-anim style="--d:240ms">Talk to a mentor before you enroll — we usually reply within a working day.</p>
 
@@ -36,7 +37,7 @@ const { art = false } = Astro.props;
             <div class="row"><dt>Fees from</dt><dd><span class="cur">₹</span>900</dd></div>
             <div class="row"><dt>Intake</dt><dd class="state">Rolling</dd></div>
           </dl>
-          <a href="/about" class="link">Read our story →</a>
+          <a href={link('/about')} class="link">Read our story →</a>
         </div>
       )}
     </aside>

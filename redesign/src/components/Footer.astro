@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import { link } from '../lib/link';
 ---
 <footer class="foot">
   <div class="wrap foot__inner">
@@ -14,10 +15,10 @@ import site from '../data/site.json';
 
     <div class="foot__col">
       <p class="foot__label">Explore</p>
-      <a href="/courses" class="foot__a">Courses</a>
-      <a href="/services" class="foot__a">Services</a>
-      <a href="/research" class="foot__a">Research</a>
-      <a href="/about" class="foot__a">About</a>
+      <a href={link('/courses')} class="foot__a">Courses</a>
+      <a href={link('/services')} class="foot__a">Services</a>
+      <a href={link('/research')} class="foot__a">Research</a>
+      <a href={link('/about')} class="foot__a">About</a>
     </div>
 
     <div class="foot__col">

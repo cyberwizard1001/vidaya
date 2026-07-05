@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import services from '../data/services.json';
+import { link } from '../lib/link';
 
 // short domain codes keyed to each core service (order matches services.core)
 const codes = ['RSCH', 'CONS', 'LAB', 'TRN', 'EVT', 'INTP', 'PAT', 'MOU', 'DOM'];
@@ -44,7 +45,7 @@ const chips = ['Lab setup', 'Faculty training', 'Research & patents', 'Placement
           <p class="spec-cta__d">Support that extends beyond the core engagements — including industry lab setup. <span class="needs">[NEEDS: full list of "other external services" was truncated on the source page]</span></p>
         </div>
       </div>
-      <a href="/contact" class="btn btn--blue">Discuss a partnership →</a>
+      <a href={link('/contact')} class="btn btn--blue">Discuss a partnership →</a>
     </div>
   </section>
 </Layout>
