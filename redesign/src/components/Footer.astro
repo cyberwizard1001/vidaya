@@ -1,0 +1,70 @@
+---
+import site from '../data/site.json';
+---
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__brand">
+      <div class="brand">
+        <span class="brand__mark">V</span>
+        <span class="brand__name">Vidaya Technology</span>
+      </div>
+      <p class="foot__loc">{site.location}</p>
+      <p class="foot__desc">An IT technology services and consulting organization — live, mentor-led training in AI, data &amp; IT, and technical consultancy for institutes and industry.</p>
+    </div>
+
+    <div class="foot__col">
+      <p class="foot__label">Explore</p>
+      <a href="/courses" class="foot__a">Courses</a>
+      <a href="/services" class="foot__a">Services</a>
+      <a href="/research" class="foot__a">Research</a>
+      <a href="/about" class="foot__a">About</a>
+    </div>
+
+    <div class="foot__col">
+      <p class="foot__label">Contact</p>
+      {site.phones.map((p) => <a href={`tel:${p.replace(/\s/g,'')}`} class="foot__a">{p}</a>)}
+      <a href={`mailto:${site.email}`} class="foot__a">{site.email}</a>
+    </div>
+
+    <div class="foot__col">
+      <p class="foot__label">Visit us</p>
+      <p class="foot__addr">{site.address}</p>
+      <p class="foot__addr">{site.hours}</p>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <span>© {new Date().getFullYear()} {site.legalName}</span>
+    <span class="foot__intake">Next intake · {site.intake}</span>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--ink); color: var(--paper); padding-block: clamp(3rem, 6vw, 5rem) 2rem; }
+  .foot__inner {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 2.5rem;
+  }
+  .foot .brand__mark { background: var(--blue); }
+  .foot .brand__name { color: var(--paper); }
+  .foot__loc { font-family: var(--mono); font-size: var(--step--1); color: #b9ad97; margin: 1rem 0 0.75rem; letter-spacing: 0.02em; }
+  .foot__desc { color: #cabfa9; max-width: 34ch; font-size: var(--step--1); line-height: 1.6; margin: 0; }
+  .foot__label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: #8f846f; margin: 0 0 1rem; }
+  .foot__col { display: flex; flex-direction: column; gap: 0.55rem; }
+  .foot__a {
+    color: var(--paper); text-decoration: none; font-size: var(--step--1);
+    width: max-content; transition: color 0.18s ease;
+  }
+  .foot__a:hover { color: #96a0ff; }
+  .foot__addr { color: #cabfa9; font-size: var(--step--1); margin: 0; line-height: 1.55; }
+  .foot__base {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.12);
+    font-family: var(--mono); font-size: 0.75rem; color: #8f846f; letter-spacing: 0.02em;
+  }
+  .foot__intake .foot__intake { color: var(--paper); }
+  @media (max-width: 860px) {
+    .foot__inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+  @media (max-width: 520px) {
+    .foot__inner { grid-template-columns: 1fr; }
+  }
+</style>

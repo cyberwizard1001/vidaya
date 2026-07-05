@@ -1,0 +1,12 @@
+{
+  "focus": [
+    { "n": "01", "title": "Sustainability research projects", "desc": "National and international-level projects with measurable, real-world impact." },
+    { "n": "02", "title": "Applied AI & Data Science", "desc": "Machine learning and data mining applied to research problems and enterprise datasets." },
+    { "n": "03", "title": "Proposal writing", "desc": "Guidance in shaping and writing strong, fundable research proposals." },
+    { "n": "04", "title": "Patent submission", "desc": "Support through the patent submission process, end to end." }
+  ],
+  "collaborate": [
+    { "title": "Academic–industry tie-ups", "desc": "MoU-based collaboration with international academic institutes and industry." },
+    { "title": "Internship projects", "desc": "Guidance and support for student internship projects." }
+  ]
+}

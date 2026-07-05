@@ -1,0 +1,182 @@
+---
+import Layout from '../layouts/Layout.astro';
+import courses from '../data/courses.json';
+import live from '../data/live-courses.json';
+
+// derive the tally from real data
+const flagshipCount = String(courses.length).padStart(2, '0');
+const liveCount = String(live.length).padStart(2, '0');
+const cheapest = live
+  .map((l) => Number(l.price.replace(/[^\d]/g, '')))
+  .filter((n) => !Number.isNaN(n))
+  .sort((a, b) => a - b)[0];
+---
+<Layout current="/courses" title="Courses" description="Flagship self-paced tracks and live weekend courses in AI, Data and IT — mentor-led, hands-on, certificate on completion.">
+  <!-- masthead: prospectus index -->
+  <section class="wrap masthead cat-head">
+    <p class="masthead__kicker">Course index · rolling intake</p>
+    <h1 class="masthead__title cat-head__title">Learn the skills that are hiring now<span class="blue">.</span></h1>
+    <ul class="tally">
+      <li><b>{flagshipCount}</b><span>Flagship tracks</span></li>
+      <li><b>{liveCount}</b><span>Live courses</span></li>
+      <li><b><span class="cur">₹</span>{cheapest.toLocaleString('en-IN')}</b><span>Fees from</span></li>
+      <li><b class="rolling">Rolling</b><span>Intake</span></li>
+    </ul>
+  </section>
+
+  <!-- flagship catalog -->
+  <section class="wrap cat">
+    <div class="cat__band">
+      <span class="cat__band-label">Flagship tracks</span>
+      <span class="cat__band-note">Self-paced · 365-day access · certificate on completion</span>
+    </div>
+    <ol class="index">
+      {courses.map((c) => (
+        <li>
+          <a class="entry" href={`/courses/${c.slug}`} data-anim>
+            <span class="entry__num">{c.index}</span>
+            <div class="entry__main">
+              <span class="entry__domain">{c.domain}</span>
+              <h2 class="entry__title">{c.title}</h2>
+              <p class="entry__kicker">{c.kicker}</p>
+            </div>
+            <div class="entry__meta">
+              <span class="entry__tag">{Object.values(c.meta)[0]}</span>
+              <span class="entry__go">Explore →</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- live courses: timetable -->
+  <section class="wrap cat">
+    <div class="cat__band">
+      <span class="cat__band-label">Live courses</span>
+      <span class="cat__band-note">Scheduled batches · real-time doubt-clearing · certificate on completion</span>
+    </div>
+    <div class="timetable" role="table" aria-label="Live course schedule">
+      <div class="timetable__head" role="row">
+        <span role="columnheader">Course</span>
+        <span role="columnheader">Schedule</span>
+        <span role="columnheader" class="ta-r">Fee</span>
+      </div>
+      {live.map((l) => (
+        <div class="timetable__row" role="row" data-anim>
+          <div role="cell">
+            <h3 class="tt__t">{l.title}</h3>
+            <p class="tt__d">{l.desc}</p>
+          </div>
+          <span class="tt__sched" role="cell">{l.schedule}</span>
+          <span class="tt__price" role="cell">{l.price}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- catalog CTA -->
+  <section class="wrap">
+    <div class="cat-cta" data-anim>
+      <div>
+        <h2 class="cat-cta__title">Tell us your background — a mentor will help you pick the right track.</h2>
+      </div>
+      <a href="/contact" class="btn btn--blue">Talk to a mentor →</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---- masthead ---- */
+  .cat-head { border-bottom: 1px solid var(--hairline); }
+  .cat-head__title { max-width: 16ch; }
+  .tally .rolling { font-style: italic; font-weight: 500; }
+
+  /* ---- section rhythm for this page ---- */
+  .cat { padding-block: clamp(3rem, 6vw, 5rem); }
+  .cat + .cat, .cat + section { border-top: 1px solid var(--hairline); }
+
+  .cat__band {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem 1.5rem;
+    flex-wrap: wrap; margin-bottom: 0.5rem;
+  }
+  .cat__band-label { font-family: var(--display); font-size: var(--step-2); }
+  .cat__band-note { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); letter-spacing: 0.01em; }
+
+  /* ---- catalog index rows ---- */
+  .index { list-style: none; margin: 0; padding: 0; }
+  .entry {
+    display: grid; grid-template-columns: 4rem 1fr auto; gap: 1.5rem;
+    align-items: start; text-decoration: none; color: inherit;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem); border-top: 1px solid var(--hairline);
+    transition: background 0.2s ease;
+  }
+  .index li:last-child .entry { border-bottom: 1px solid var(--hairline); }
+  .entry:hover { background: var(--paper-2); }
+  .entry:hover .entry__num { color: var(--blue); }
+  .entry:hover .entry__go { color: var(--blue); }
+  .entry__num {
+    font-family: var(--display); font-size: var(--step-3); font-weight: 460;
+    line-height: 0.9; color: var(--hairline-strong);
+    font-variant-numeric: tabular-nums lining-nums; font-feature-settings: 'tnum' 1, 'lnum' 1;
+    transition: color 0.2s ease;
+  }
+  .entry__domain {
+    font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--muted);
+  }
+  .entry__title { font-size: var(--step-2); margin: 0.35rem 0 0; }
+  .entry__kicker { color: var(--muted); max-width: 54ch; margin: 0.6rem 0 0; line-height: 1.5; }
+  .entry__meta {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem;
+    text-align: right; padding-top: 0.3rem;
+  }
+  .entry__tag {
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink);
+    background: var(--paper-2); border: 1px solid var(--hairline-strong);
+    border-radius: 2px; padding: 0.3em 0.6em; white-space: nowrap;
+  }
+  .entry__go { font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.02em; transition: color 0.2s ease; }
+
+  /* ---- live timetable ---- */
+  .timetable { margin-top: 0.25rem; }
+  .timetable__head {
+    display: grid; grid-template-columns: 1fr 14rem 6rem; gap: 1.5rem;
+    padding-bottom: 0.75rem; border-bottom: 2px solid var(--ink);
+  }
+  .timetable__head span {
+    font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--muted);
+  }
+  .ta-r { text-align: right; }
+  .timetable__row {
+    display: grid; grid-template-columns: 1fr 14rem 6rem; gap: 1.5rem; align-items: baseline;
+    padding-block: 1.4rem; border-bottom: 1px solid var(--hairline); transition: background 0.2s ease;
+  }
+  .timetable__row:hover { background: var(--paper-2); }
+  .tt__t { font-size: var(--step-1); margin: 0; }
+  .tt__d { color: var(--muted); margin: 0.4rem 0 0; line-height: 1.5; font-size: var(--step-0); max-width: 52ch; }
+  .tt__sched { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); line-height: 1.4; }
+  .tt__price { font-family: var(--display); font-size: var(--step-2); text-align: right; white-space: nowrap; }
+
+  /* ---- catalog CTA ---- */
+  .cat-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem;
+    flex-wrap: wrap; padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-top: 2px solid var(--ink);
+  }
+  .cat-cta__eyebrow { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: 0 0 0.6rem; }
+  .cat-cta__title { font-size: var(--step-2); max-width: 30ch; margin: 0; }
+
+  @media (max-width: 760px) {
+    .timetable__head { display: none; }
+    .timetable__row { grid-template-columns: 1fr auto; gap: 0.75rem 1rem; }
+    .tt__sched { grid-column: 1; font-size: 0.72rem; }
+    .tt__price { grid-column: 2; grid-row: 1; }
+  }
+  @media (max-width: 560px) {
+    .entry { grid-template-columns: 2.5rem 1fr; }
+    .entry__num { font-size: var(--step-2); }
+    .entry__meta { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; width: 100%; padding-top: 0.5rem; }
+  }
+</style>

@@ -1,0 +1,7 @@
+[
+  { "title": "AI for Managers", "desc": "Hands-on sessions for office professionals and managers.", "schedule": "15 days · Sat & Sun · 2 hrs/day", "price": "₹1,000" },
+  { "title": "Machine Learning for Data Scientists", "desc": "Unlimited real-time case-study discussion; TensorFlow & PyTorch. For IT professionals.", "schedule": "3 months · weekend · 2 hrs/day", "price": "₹2,000" },
+  { "title": "Python for Engineers", "desc": "Programming fundamentals, value-added assignments and entry-level job support.", "schedule": "Regular batch", "price": "₹900" },
+  { "title": "Data Science for Professionals", "desc": "Python-based data science, algorithm design, industry assignments and placement support.", "schedule": "Regular batch", "price": "₹2,500" },
+  { "title": "DevOps for Programmers", "desc": "Full-stack intro with AWS hands-on, real-time case studies and internship/project support.", "schedule": "Regular batch", "price": "₹4,000" }
+]

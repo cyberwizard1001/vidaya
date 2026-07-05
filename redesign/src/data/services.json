@@ -1,0 +1,18 @@
+{
+  "core": [
+    { "n": "01", "title": "Sustainability research projects", "desc": "International and national-level sustainability research projects." },
+    { "n": "02", "title": "Technical consultancy partner", "desc": "For IT / management firms and academic institutes." },
+    { "n": "03", "title": "Lab setup", "desc": "IoT lab, Machine Learning lab, AI lab and Robotics for academic institutes." },
+    { "n": "04", "title": "Online / offline training", "desc": "For students, FDP for faculty, and in-plant training for industry teams." },
+    { "n": "05", "title": "Workshops, seminars & conferences", "desc": "Conducted end-to-end for your institution or team." },
+    { "n": "06", "title": "Internship project guidance", "desc": "Guidance and support for internship projects." },
+    { "n": "07", "title": "Proposal writing & patents", "desc": "Guidance for proposal writing and the patent submission process." },
+    { "n": "08", "title": "Academic–industry tie-ups", "desc": "Support for international academic institute / industry tie-ups through MoU." },
+    { "n": "09", "title": "Domain-specialized training", "desc": "For faculty and industry members to work confidently within a domain." }
+  ],
+  "practices": [
+    { "n": "01", "title": "Learning platform", "desc": "Live and recorded training in AI, ML, Data Science and Advanced Python — with quizzes, e-books, projects and mentor support for every learner." },
+    { "n": "02", "title": "Technical consultancy", "desc": "A consultancy partner for IT and management firms, academic institutes and industry teams — from lab setup to placement training." },
+    { "n": "03", "title": "Sustainability research", "desc": "National and international-level sustainability research projects, with guidance on proposal writing, patents and academic–industry tie-ups." }
+  ]
+}

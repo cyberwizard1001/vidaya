@@ -1,0 +1,49 @@
+---
+// one scannable ledger row for a flagship track
+const { course, live } = Astro.props;
+const metaBits = Object.entries(course.meta).slice(0, 2).map(([k, v]) => v);
+---
+<a class="row ledger" href={`/courses/${course.slug}`} data-anim>
+  <div class="row__body">
+    <div class="row__head">
+      <span class="row__domain">{course.domain}</span>
+      <h3 class="row__title">{course.title}</h3>
+    </div>
+    <p class="row__kicker">{course.kicker}</p>
+    <div class="row__foot">
+      <span class="row__meta">{metaBits.join(' · ')}</span>
+      <span class="row__go">Explore program →</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .row {
+    text-decoration: none; color: inherit;
+    padding: clamp(1.5rem, 3vw, 2.25rem) 1.25rem;
+    margin-inline: -1.25rem;
+    border-radius: 4px;
+    border-top: 1px solid var(--hairline);
+    transition: background 0.2s ease;
+    align-items: start;
+  }
+  .row:last-of-type { border-bottom: 1px solid var(--hairline); }
+  .row:hover, .row:focus-visible { background: var(--paper-2); outline: none; }
+  .row:hover .row__num, .row:focus-visible .row__num { color: var(--blue); }
+  .row:hover .row__go, .row:focus-visible .row__go { color: var(--blue); background-size: 100% 1.5px; }
+
+  .row__head { display: flex; flex-direction: column; gap: 0.35rem; }
+  .row__domain {
+    font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted);
+  }
+  .row__title { font-size: var(--step-2); }
+  .row__kicker { color: var(--muted); max-width: 56ch; margin: 0.75rem 0 1.25rem; line-height: 1.5; }
+  .row__foot { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .row__meta { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); letter-spacing: 0.02em; }
+  .row__go {
+    font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.02em; color: var(--ink);
+    background-image: linear-gradient(var(--blue), var(--blue));
+    background-size: 0% 1.5px; background-position: 0 100%; background-repeat: no-repeat;
+    transition: background-size 0.25s ease, color 0.2s ease; padding-bottom: 2px;
+  }
+</style>

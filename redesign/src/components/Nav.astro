@@ -1,0 +1,86 @@
+---
+import site from '../data/site.json';
+const { current } = Astro.props;
+---
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a href="/" class="brand" aria-label={`${site.name} — home`}>
+      <img src="/logo.png" alt={site.name} class="brand__logo" width="84" height="101" />
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      {site.nav.map((item) => (
+        <a
+          href={item.href}
+          class={`nav__link${current === item.href ? ' is-active' : ''}`}
+          aria-current={current === item.href ? 'page' : undefined}
+        >{item.label}</a>
+      ))}
+    </nav>
+    <a href="/contact" class="btn btn--blue nav__cta">Enroll now →</a>
+    <button class="nav__toggle" aria-label="Menu" aria-expanded="false" id="navToggle">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav__mobile" id="navMobile" aria-label="Mobile">
+    {site.nav.map((item) => (
+      <a href={item.href} class={current === item.href ? 'is-active' : ''}>{item.label}</a>
+    ))}
+    <a href="/contact" class="nav__mobile-cta">Enroll now →</a>
+  </nav>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav__inner {
+    display: flex; align-items: center; gap: 1.5rem;
+    min-height: 4.25rem;
+  }
+  .brand { display: flex; align-items: center; text-decoration: none; margin-right: auto; }
+  .brand__logo { height: 2.75rem; width: auto; display: block; }
+
+  .nav__links { display: flex; gap: 1.4rem; }
+  .nav__link {
+    font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.02em;
+    text-decoration: none; color: var(--muted); padding: 0.3em 0; position: relative;
+    transition: color 0.18s ease;
+  }
+  .nav__link:hover { color: var(--ink); }
+  .nav__link.is-active { color: var(--ink); }
+  .nav__link.is-active::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -0.15em; height: 2px; background: var(--blue);
+  }
+  .nav__cta { padding: 0.6em 1em; }
+
+  .nav__toggle { display: none; }
+  .nav__mobile { display: none; }
+
+  @media (max-width: 860px) {
+    .nav__links, .nav__cta { display: none; }
+    .nav__toggle {
+      display: flex; flex-direction: column; gap: 5px; justify-content: center;
+      width: 2.5rem; height: 2.5rem; background: none; border: 1px solid var(--hairline); border-radius: 3px; cursor: pointer;
+    }
+    .nav__toggle span { display: block; height: 2px; width: 1.1rem; background: var(--ink); margin-inline: auto; transition: transform 0.2s ease; }
+    .nav__toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .nav__toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+    .nav__mobile { display: none; flex-direction: column; padding: 0.5rem var(--gutter) 1.5rem; border-top: 1px solid var(--hairline); }
+    .nav__mobile.open { display: flex; }
+    .nav__mobile a { font-family: var(--mono); font-size: var(--step-0); text-decoration: none; color: var(--muted); padding: 0.7em 0; border-bottom: 1px solid var(--hairline); }
+    .nav__mobile a.is-active { color: var(--blue); }
+    .nav__mobile-cta { color: var(--blue) !important; font-weight: 500; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('navMobile');
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(!!open));
+  });
+</script>

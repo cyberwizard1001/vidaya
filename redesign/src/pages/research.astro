@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+import research from '../data/research.json';
+
+const stages = ['Proposal', 'Funding', 'Research', 'Patent'];
+---
+<Layout current="/research" title="Research" description="Applied, sustainable research — national and international sustainability projects, with support from proposal to patent.">
+  <!-- masthead with pipeline signature -->
+  <section class="wrap masthead res-head">
+    <p class="masthead__kicker">Research · applied &amp; sustainable</p>
+    <h1 class="masthead__title res-head__title">Research with a real-world footing<span class="blue">.</span></h1>
+    <p class="res-head__lede" data-anim>National and international-level sustainability projects — and full support for students, faculty and institutes across the whole journey:</p>
+    <div class="pipeline" data-anim style="--d:80ms" role="list" aria-label="Research support journey">
+      {stages.map((s, i) => (
+        <>
+          <span class={`pipeline__step${i === stages.length - 1 ? ' pipeline__step--end' : ''}`} role="listitem">{s}</span>
+          {i < stages.length - 1 && <span class="pipeline__arrow" aria-hidden="true">→</span>}
+        </>
+      ))}
+    </div>
+  </section>
+
+  <!-- focus areas as tagged domains -->
+  <section class="wrap res">
+    <div class="res__band">
+      <span class="res__band-label">Focus areas</span>
+      <span class="res__band-note">Where technology, sustainability and community meet</span>
+    </div>
+    <dl class="focus">
+      {research.focus.map((f) => (
+        <div class="focus__row" data-anim>
+          <dt class="focus__t">{f.title}</dt>
+          <dd class="focus__d">{f.desc}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- collaborate cards -->
+  <section class="wrap res">
+    <div class="res__band">
+      <span class="res__band-label">Collaborate</span>
+      <span class="res__band-note">Ways institutes, faculty and industry work with us</span>
+    </div>
+    <div class="collab">
+      {research.collaborate.map((c) => (
+        <div class="collab__card" data-anim>
+          <h3 class="collab__t">{c.title}</h3>
+          <p class="collab__d">{c.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- pipeline CTA -->
+  <section class="wrap">
+    <div class="res-cta" data-anim>
+      <div>
+        <h2 class="res-cta__title">Have a research idea or an MoU in mind?</h2>
+        <p class="res-cta__d">From proposal writing to patents and academic–industry tie-ups, we'll help you shape it into something fundable.</p>
+      </div>
+      <a href="/contact" class="btn btn--blue">Talk to us →</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---- masthead ---- */
+  .res-head { border-bottom: 1px solid var(--hairline); }
+  .res-head__title { max-width: 16ch; }
+  .res-head__lede { color: var(--muted); max-width: 56ch; margin: 1.5rem 0 0; font-size: var(--step-1); line-height: 1.5; }
+  .blue { color: var(--blue); }
+
+  /* ---- focus (tagged domains, no numbers) ---- */
+  .res { padding-block: clamp(3rem, 6vw, 5rem); }
+  .res + .res, .res + section { border-top: 1px solid var(--hairline); }
+  .res__band {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem 1.5rem;
+    flex-wrap: wrap; margin-bottom: 1.5rem;
+  }
+  .res__band-label { font-family: var(--display); font-size: var(--step-2); }
+  .res__band-note { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); letter-spacing: 0.01em; }
+
+  .focus { margin: 0; }
+  .focus__row {
+    display: grid; grid-template-columns: 22rem 1fr; gap: clamp(1rem, 3vw, 2.5rem);
+    padding-block: 1.5rem; border-top: 1px solid var(--hairline); align-items: baseline;
+  }
+  .focus__row:last-child { border-bottom: 1px solid var(--hairline); }
+  .focus__t { font-family: var(--display); font-size: var(--step-1); font-weight: 460; }
+  .focus__d { color: var(--muted); margin: 0; line-height: 1.6; max-width: 54ch; }
+
+  /* ---- collaborate ---- */
+  .collab { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .collab__card { border: 1px solid var(--hairline-strong); border-radius: 4px; padding: 1.75rem; background: var(--paper-2); }
+  .collab__t { font-size: var(--step-1); margin: 0 0 0.6rem; }
+  .collab__d { color: var(--muted); margin: 0; line-height: 1.55; }
+
+  /* ---- CTA ---- */
+  .res-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem;
+    flex-wrap: wrap; padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 2px solid var(--ink);
+  }
+  .res-cta__eyebrow { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: 0 0 0.6rem; }
+  .res-cta__title { font-size: var(--step-2); max-width: 20ch; margin: 0 0 0.75rem; }
+  .res-cta__d { color: var(--muted); margin: 0; max-width: 48ch; line-height: 1.5; }
+
+  @media (max-width: 760px) { .focus__row { grid-template-columns: 1fr; gap: 0.5rem; } .collab { grid-template-columns: 1fr; } }
+</style>

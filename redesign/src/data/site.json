@@ -1,0 +1,19 @@
+{
+  "name": "Vidaya Technology",
+  "legalName": "Vidaya Technology & Management",
+  "tagline": "Upskill into the work that actually pays.",
+  "location": "Coimbatore · Tamil Nadu, India",
+  "phones": ["+91 75983 10732", "+91 91767 69943"],
+  "email": "vidayatechnology@gmail.com",
+  "address": "Flat No.3 Vinayaga Nagar, Rakkipalayam, Narashimanaikenpalayam, Coimbatore",
+  "hours": "Monday – Saturday · 9:00 AM – 8:00 PM",
+  "intake": "Rolling admissions",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Courses", "href": "/courses" },
+    { "label": "Services", "href": "/services" },
+    { "label": "Research", "href": "/research" },
+    { "label": "About", "href": "/about" },
+    { "label": "Contact", "href": "/contact" }
+  ]
+}

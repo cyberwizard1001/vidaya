@@ -1,0 +1,110 @@
+---
+import LedgerArt from './LedgerArt.astro';
+const { art = false } = Astro.props;
+---
+<section class={`hero${art ? ' hero--art' : ''}`}>
+  <div class="wrap hero__grid">
+    <div class="hero__body">
+      <h1 class="hero__title" data-anim>Upskill into the work that actually <span class="hero__pays">pays<span class="hero__dot">.</span></span></h1>
+      <p class="hero__lede" data-anim style="--d:120ms">Industry-focused training in Software, AI &amp; IT — live classes, hands-on projects, and mentors who help you move past theory into real skill.</p>
+      <div class="hero__cta" data-anim style="--d:180ms">
+        <a href="/courses" class="btn btn--blue">Explore courses →</a>
+        <a href="/contact" class="btn btn--ghost">Talk to a mentor</a>
+      </div>
+      <p class="hero__note" data-anim style="--d:240ms">Talk to a mentor before you enroll — we usually reply within a working day.</p>
+
+      <div class="journey" data-anim style="--d:300ms" aria-label="From theory to paid work: concepts, projects, portfolio, paid work">
+        <span class="journey__label">theory&nbsp;→&nbsp;paid&nbsp;work</span>
+        <ol class="journey__track">
+          <li style="--s:0">Concepts</li>
+          <li style="--s:1">Projects</li>
+          <li style="--s:2">Portfolio</li>
+          <li class="journey__paid" style="--s:3">Paid&nbsp;work</li>
+        </ol>
+      </div>
+    </div>
+
+    <aside class="hero__aside">
+      {art ? (
+        <div class="hero__art" data-anim style="--d:200ms"><LedgerArt variant="hero" /></div>
+      ) : (
+        <div class="hero__card" data-anim style="--d:200ms">
+          <p class="hero__card-text">A knowledge-based learning platform building practical skills in Artificial&nbsp;Intelligence, Machine&nbsp;Learning, Data&nbsp;Science and Advanced&nbsp;Python — helping learners move beyond theory into work that applies to real problems.</p>
+          <dl class="hero__ledger">
+            <div class="row"><dt>Flagship tracks</dt><dd>04</dd></div>
+            <div class="row"><dt>Live courses</dt><dd>05</dd></div>
+            <div class="row"><dt>Fees from</dt><dd><span class="cur">₹</span>900</dd></div>
+            <div class="row"><dt>Intake</dt><dd class="state">Rolling</dd></div>
+          </dl>
+          <a href="/about" class="link">Read our story →</a>
+        </div>
+      )}
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 6vw, 4.5rem); }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+  .hero__body { grid-column: 1; }
+  .hero__aside { grid-column: 1; margin-top: clamp(2.5rem, 4vw, 3rem); }
+
+  .hero__title { font-size: var(--step-4); font-weight: 420; max-width: 13ch; margin-top: 0.4rem; }
+  .hero__pays { font-style: italic; color: var(--signal); }
+  .hero__dot { color: var(--signal); }
+  .hero__lede { font-size: var(--step-1); color: var(--muted); max-width: 46ch; margin: 1.5rem 0 2rem; line-height: 1.5; }
+  .hero__cta { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .hero__note { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); margin-top: 1.5rem; letter-spacing: 0.01em; }
+
+  /* journey signature — the hero's live moment: theory resolving into paid work */
+  .journey { margin-top: clamp(2rem, 4vw, 3rem); }
+  .journey__label {
+    font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--muted);
+  }
+  .journey__track {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.55rem;
+    margin: 0.85rem 0 0; padding: 0; list-style: none;
+  }
+  .journey__track li {
+    font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.02em;
+    color: var(--ink); border: 1px solid var(--hairline-strong); border-radius: 2px;
+    padding: 0.5em 0.85em; background: var(--paper); position: relative; white-space: nowrap;
+  }
+  /* arrow connectors */
+  .journey__track li + li::before {
+    content: '→'; position: absolute; left: -0.62rem; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-family: var(--mono); font-size: 0.8em;
+  }
+  .journey__paid {
+    color: #fff !important; background: var(--signal) !important; border-color: var(--signal) !important;
+    font-weight: 500;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .journey.in .journey__track li { animation: jstep 0.45s cubic-bezier(0.2,0.7,0.2,1) both; animation-delay: calc(160ms + var(--s) * 90ms); }
+    @keyframes jstep { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+
+  .hero__card { position: relative; z-index: 1; border: 1px solid var(--hairline); border-radius: 4px; background: var(--paper-2); padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .hero__card-text { margin: 0 0 1.75rem; line-height: 1.6; max-width: 54ch; }
+  .hero__ledger { margin: 0 0 1.5rem; border-top: 1px solid var(--hairline-strong); }
+  .hero__ledger .row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.72rem 0; border-bottom: 1px solid var(--hairline); }
+  .hero__ledger dt { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .hero__ledger dd { font-family: var(--display); font-size: var(--step-1); font-weight: 500; margin: 0; line-height: 1; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: 'tnum' 1, 'lnum' 1; }
+  .hero__ledger dd .cur { color: var(--muted); font-size: 0.68em; margin-right: 0.03em; }
+  .hero__ledger dd.state { font-style: italic; font-weight: 520; }
+  .hero__art { display: grid; place-items: center; }
+
+  /* desktop: body + aside sit side by side, both to the right of the rail */
+  @media (min-width: 900px) {
+    .hero__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); column-gap: clamp(2rem, 4vw, 3.5rem); }
+    .hero__body { grid-column: 1; padding-right: 1rem; }
+    .hero__title { max-width: 12ch; }
+    .hero__aside { grid-column: 2; grid-row: 1; margin-top: 0.25rem; }
+  }
+</style>

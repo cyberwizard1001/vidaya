@@ -1,0 +1,18 @@
+---
+// eyebrow (Fraunces italic label) + big display heading + optional lede
+const { section, eyebrow, title, lede } = Astro.props;
+---
+<div class="ledger sh" data-anim>
+  <div class="marker">{section}</div>
+  <div class="sh__body">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2 class="sh__title">{title}</h2>
+    {lede && <p class="sh__lede">{lede}</p>}
+  </div>
+</div>
+
+<style>
+  .sh { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .sh__title { font-size: var(--step-3); max-width: 18ch; margin-top: 0.5rem; }
+  .sh__lede { color: var(--muted); max-width: 52ch; margin: 1rem 0 0; font-size: var(--step-1); line-height: 1.5; }
+</style>

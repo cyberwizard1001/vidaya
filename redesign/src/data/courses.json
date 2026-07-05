@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "deep-learning",
+    "index": "01",
+    "domain": "Artificial Intelligence",
+    "title": "Advanced Deep Learning",
+    "kicker": "Neural networks to transformers — build, train and deploy models on real problems, guided the whole way.",
+    "summary": "A hands-on course focused on building, training and optimizing deep neural networks for real-world applications. Go from neural-network fundamentals to transformers and generative models — building and deploying models on real problems, guided the whole way.",
+    "meta": { "Level": "Advanced", "Format": "Live + recorded", "Modules": "6", "Certificate": "On completion" },
+    "syllabusLabel": "Syllabus — 6 modules",
+    "syllabus": [
+      { "n": "01", "title": "Deep Learning Foundations", "note": "" },
+      { "n": "02", "title": "Convolutional Neural Networks (CNN)", "note": "CNNs for image processing." },
+      { "n": "03", "title": "Sequence Models", "note": "RNNs, LSTMs and GRUs for sequence data." },
+      { "n": "04", "title": "Transformers & Attention", "note": "" },
+      { "n": "05", "title": "Generative Models", "note": "GANs and transfer learning." },
+      { "n": "06", "title": "Model Optimization & Deployment", "note": "Evaluation and deployment basics." }
+    ],
+    "tools": ["Python", "TensorFlow / PyTorch", "NumPy", "Pandas", "Matplotlib", "Google Colab"],
+    "prerequisites": "Python programming · basic Machine Learning · fundamentals of neural networks",
+    "audience": "Students with basic ML knowledge, data scientists, AI engineers, software developers and researchers."
+  },
+  {
+    "slug": "data-science",
+    "index": "02",
+    "domain": "Data",
+    "title": "Advanced Data Science",
+    "kicker": "Own the full pipeline: wrangling, modelling, evaluation, and telling the story your data holds.",
+    "summary": "Advanced techniques — machine learning, deep learning, analytics and real-world project implementation — building the practical skills to solve industry-level data problems with Python and modern tools. Own the full pipeline, from raw data to a story worth telling, with end-to-end projects on real datasets.",
+    "meta": { "Level": "Beginner-friendly", "Access": "365 days", "Format": "Live + recorded", "Certificate": "On completion" },
+    "syllabusLabel": "What the course covers",
+    "syllabus": [
+      { "n": "01", "title": "Data collection, cleaning & preprocessing", "note": "" },
+      { "n": "02", "title": "Exploratory Data Analysis (EDA)", "note": "" },
+      { "n": "03", "title": "Statistical analysis & hypothesis testing", "note": "" },
+      { "n": "04", "title": "Machine Learning — supervised & unsupervised", "note": "" },
+      { "n": "05", "title": "Feature engineering & model evaluation", "note": "" },
+      { "n": "06", "title": "Data visualization & storytelling", "note": "" },
+      { "n": "07", "title": "End-to-end project implementation", "note": "" }
+    ],
+    "tools": ["Python", "NumPy", "Pandas", "Matplotlib", "Seaborn", "Scikit-learn", "Jupyter"],
+    "prerequisites": "None — beginner-friendly.",
+    "audience": "Learners new to data science through to professionals wanting an end-to-end, project-based grounding.",
+    "outcome": "Analyze and interpret complex datasets, build and evaluate machine-learning models, and solve business and real-world problems using data."
+  },
+  {
+    "slug": "data-mining",
+    "index": "03",
+    "domain": "Data",
+    "title": "Advanced Data Mining",
+    "kicker": "Find the signal at scale — from preprocessing to big-data mining — and turn it into industry-ready skill.",
+    "summary": "Advanced data-mining concepts used in real-world analytics, research and enterprise applications — building capability in pattern discovery, predictive modelling and managing substantial datasets.",
+    "meta": { "Level": "Advanced", "Access": "365 days", "Format": "Online / recorded", "Certificate": "On completion" },
+    "syllabusLabel": "Syllabus — 9 modules",
+    "syllabus": [
+      { "n": "01", "title": "Introduction to Data Mining", "note": "" },
+      { "n": "02", "title": "Data Preprocessing & Feature Engineering", "note": "" },
+      { "n": "03", "title": "Classification Techniques", "note": "" },
+      { "n": "04", "title": "Clustering Techniques", "note": "" },
+      { "n": "05", "title": "Association Rule Mining", "note": "" },
+      { "n": "06", "title": "Advanced Data Mining Techniques", "note": "" },
+      { "n": "07", "title": "Big Data & Scalable Data Mining", "note": "" },
+      { "n": "08", "title": "Tools & Implementation", "note": "" },
+      { "n": "09", "title": "Real-World Projects", "note": "" }
+    ],
+    "tools": [],
+    "prerequisites": "Talk to a mentor to confirm prerequisites.",
+    "audience": "Students, graduates, data analysts and professionals interested in advanced data analysis.",
+    "outcome": "A strong understanding of advanced data-mining techniques, practical experience with real datasets, and industry-ready practical skills."
+  },
+  {
+    "slug": "acca",
+    "index": "04",
+    "domain": "Finance",
+    "title": "ACCA Certification",
+    "kicker": "A mentored route to chartered accountancy, recognized globally — studied at your own pace, one paper at a time.",
+    "summary": "The Association of Chartered Certified Accountants — a globally recognized professional qualification building strong expertise in accounting, finance, auditing and business management, combining theory with practical case studies and professional ethics.",
+    "meta": { "Level": "Self-paced", "Structure": "3 levels", "Format": "Mentored", "Certificate": "Global qualification" },
+    "syllabusLabel": "The three levels",
+    "syllabus": [
+      { "n": "L1", "title": "Applied Knowledge", "note": "Business & Technology · Management Accounting · Financial Accounting." },
+      { "n": "L2", "title": "Applied Skills", "note": "Corporate & Business Law · Performance Management · Taxation · Financial Reporting · Audit & Assurance · Financial Management." },
+      { "n": "L3", "title": "Strategic Professional", "note": "Essentials: Strategic Business Leader & Strategic Business Reporting. Options (choose two): Advanced Financial Management, Advanced Performance Management, Advanced Taxation, Advanced Audit & Assurance." }
+    ],
+    "tools": [],
+    "prerequisites": "Talk to a mentor to confirm entry requirements.",
+    "audience": "Learners pursuing a globally recognized qualification in accounting, finance, audit and business.",
+    "outcome": "Core accounting principles, global financial reporting standards (IFRS), auditing and taxation, and strategic business leadership."
+  }
+]

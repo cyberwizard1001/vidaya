@@ -1,0 +1,118 @@
+---
+import Layout from '../layouts/Layout.astro';
+import services from '../data/services.json';
+---
+<Layout current="/about" title="About" description="Vidaya Technology & Management — an IT services and consulting organization in Coimbatore, teaching, consulting and researching toward community growth.">
+  <!-- editorial masthead: byline + oversized lead -->
+  <section class="wrap ed-head">
+    <p class="ed-head__byline" data-anim>About — Vidaya Technology &amp; Management</p>
+    <p class="ed-head__lead" data-anim style="--d:80ms">
+      Knowledge, put to <em>practical</em> work — for the student taking their first
+      Python class and the institute setting up an AI lab alike<span class="blue">.</span>
+    </p>
+  </section>
+
+  <!-- prose with margin notes -->
+  <section class="wrap ed">
+    <article class="ed__col">
+      <div class="ed__block" data-anim>
+        <p class="ed__note">Who we are</p>
+        <div class="ed__prose">
+          <p class="ed__drop">Vidaya Technology &amp; Management is an IT technology services and consulting organization based in Coimbatore, India.</p>
+          <p>We're a knowledge-based learning platform focused on building practical skills in Artificial Intelligence, Machine Learning, Data Science and Advanced Python — helping learners move beyond theory and gain hands-on experience that applies to real problems.</p>
+        </div>
+      </div>
+
+      <div class="ed__block" data-anim>
+        <p class="ed__note">Why it matters</p>
+        <div class="ed__prose">
+          <p>Beyond the classroom, Vidaya works across multiple domains — technology support, management consulting and commerce — with a consistent aim: <strong>community growth</strong>. That means we sit as comfortably alongside a student taking their first Python class as we do a college setting up an AI lab or an industry team adopting Agile.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- named manifesto triad (no numbers — three connected practices) -->
+  <section class="wrap ed-triad">
+    <p class="ed-triad__intro" data-anim>One organization, three connected practices.</p>
+    <div class="triad">
+      {services.practices.map((p) => (
+        <div class="triad__item" data-anim>
+          <h2 class="triad__t">{p.title}</h2>
+          <p class="triad__d">{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- editorial CTA: running-line -->
+  <section class="wrap">
+    <div class="ed-cta" data-anim>
+      <h2 class="ed-cta__title">A first Python class, an AI lab, an Agile rollout — wherever you're starting, tell us where you want to get to.</h2>
+      <div class="ed-cta__actions">
+        <a href="/contact" class="btn btn--blue">Talk to a mentor →</a>
+        <a href="/courses" class="btn btn--ghost">Browse courses</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---- editorial masthead ---- */
+  .ed-head { padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--hairline); }
+  .ed-head__byline {
+    font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.16em; color: var(--muted); margin: 0 0 1.5rem;
+  }
+  .ed-head__lead {
+    font-family: var(--display); font-weight: 400; font-size: var(--step-3);
+    line-height: 1.12; letter-spacing: -0.015em; max-width: 20ch; margin: 0;
+  }
+  .ed-head__lead em { font-style: italic; }
+  .blue { color: var(--blue); }
+
+  /* ---- prose + margin notes ---- */
+  .ed { padding-block: clamp(3rem, 6vw, 5rem); }
+  .ed__col { display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4rem); }
+  .ed__block { display: grid; grid-template-columns: 12rem 1fr; gap: clamp(1rem, 3vw, 3rem); }
+  .ed__note {
+    font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--blue-ink); margin: 0.4rem 0 0;
+    position: sticky; top: 2rem; align-self: start;
+  }
+  .ed__prose { max-width: 60ch; }
+  .ed__prose p { line-height: 1.75; margin: 0 0 1.35rem; }
+  .ed__prose p:last-child { margin-bottom: 0; }
+  .ed__drop {
+    font-family: var(--display); font-size: var(--step-2); line-height: 1.3;
+    letter-spacing: -0.01em; margin-bottom: 1.75rem !important;
+  }
+  .ed__prose strong { color: var(--blue-ink); }
+
+  /* ---- manifesto triad ---- */
+  .ed-triad { padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--hairline); }
+  .ed-triad__intro {
+    font-family: var(--display); font-size: var(--step-2); line-height: 1.25;
+    max-width: 24ch; margin: 0 0 clamp(2rem, 4vw, 3rem);
+  }
+  .triad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .triad__item { padding: 1.5rem 1.75rem 1.5rem 0; border-top: 2px solid var(--ink); }
+  .triad__item + .triad__item { padding-left: 1.75rem; border-left: 1px solid var(--hairline); }
+  .triad__t { font-size: var(--step-1); margin: 0 0 0.75rem; }
+  .triad__d { color: var(--muted); margin: 0; line-height: 1.6; }
+
+  /* ---- editorial CTA ---- */
+  .ed-cta { padding-block: clamp(3rem, 6vw, 5rem); border-top: 2px solid var(--ink); }
+  .ed-cta__title {
+    font-family: var(--display); font-weight: 420; font-size: var(--step-3);
+    line-height: 1.15; max-width: 26ch; margin: 0 0 2rem;
+  }
+  .ed-cta__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .ed__block { grid-template-columns: 1fr; gap: 0.75rem; }
+    .ed__note { position: static; }
+    .triad { grid-template-columns: 1fr; }
+    .triad__item, .triad__item + .triad__item { padding: 1.25rem 0 0; border-left: none; }
+  }
+</style>

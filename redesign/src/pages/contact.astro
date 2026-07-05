@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import site from '../data/site.json';
+
+const interests = [
+  'Advanced Deep Learning', 'Advanced Data Science', 'Advanced Data Mining', 'ACCA Certification',
+  'AI for Managers', 'Machine Learning for Data Scientists', 'Python for Engineers',
+  'Data Science for Professionals', 'DevOps for Programmers',
+  'Technical consultancy / lab setup', 'Training / FDP / workshops',
+  'Research / proposal / patent support', 'Something else',
+];
+const steps = [
+  { n: '1', t: 'Send your enquiry', d: 'Course, background, goals.' },
+  { n: '2', t: 'Talk to a mentor', d: 'We usually reply within a working day.' },
+  { n: '3', t: 'Enroll & start', d: 'Rolling admissions — begin when you’re ready.' },
+];
+---
+<Layout current="/contact" title="Contact & Enroll" description="Register or enquire — tell us which course or service you want and a little about your background. A mentor replies within a working day.">
+  <!-- utility header strip -->
+  <section class="wrap con-head">
+    <p class="con-head__label" data-anim>Contact · registration &amp; enquiry</p>
+    <h1 class="con-head__title" data-anim style="--d:60ms">Enroll, or just ask us anything<span class="blue">.</span></h1>
+  </section>
+
+  <!-- form-as-hero: registration slip -->
+  <section class="wrap con">
+    <div class="con__grid">
+      <!-- the slip -->
+      <form class="slip" id="enquiry" data-anim>
+        <div class="slip__top">
+          <span class="slip__title">Registration slip</span>
+          <span class="slip__meta">Vidaya Technology · Coimbatore</span>
+        </div>
+        <div class="slip__body">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="interest">I'm interested in</label>
+            <select id="interest" name="interest">
+              {interests.map((i) => <option value={i}>{i}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="A little about your background and goals."></textarea>
+          </div>
+          <button type="submit" class="btn btn--blue slip__submit">Send enquiry →</button>
+          <p class="slip__hint">Opens your email app, pre-filled to Vidaya.</p>
+        </div>
+      </form>
+
+      <!-- stamped info + numbered steps -->
+      <aside class="aside">
+        <div class="stamp" data-anim style="--d:80ms">
+          <p class="stamp__label">Reach us directly</p>
+          <dl class="stamp__dl">
+            <div><dt>Call</dt><dd>{site.phones.map((p, i) => <>{i > 0 && ' · '}<a href={`tel:${p.replace(/\s/g,'')}`} class="link">{p}</a></>)}</dd></div>
+            <div><dt>Email</dt><dd><a href={`mailto:${site.email}`} class="link">{site.email}</a></dd></div>
+            <div><dt>Visit</dt><dd>{site.address}</dd></div>
+            <div><dt>Hours</dt><dd>{site.hours}</dd></div>
+            <div><dt>Next intake</dt><dd>{site.intake}</dd></div>
+          </dl>
+        </div>
+        <ol class="steps" data-anim style="--d:140ms">
+          {steps.map((s) => (
+            <li class="step">
+              <span class="step__n">{s.n}</span>
+              <span class="step__t">{s.t}</span>
+              <span class="step__d">{s.d}</span>
+            </li>
+          ))}
+        </ol>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---- utility header ---- */
+  .con-head { padding-block: clamp(2.5rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2rem); border-bottom: 1px solid var(--hairline); }
+  .con-head__label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); margin: 0 0 0.75rem; }
+  .con-head__title { font-size: var(--step-2); font-weight: 460; margin: 0; }
+  .blue { color: var(--blue); }
+
+  /* ---- layout: form is the hero ---- */
+  .con { padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .con__grid { display: grid; grid-template-columns: 1.5fr 0.85fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+
+  /* ---- the slip ---- */
+  .slip { border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper-2); overflow: hidden; }
+  .slip__top {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    padding: 1rem 1.5rem; background: var(--ink); color: var(--paper);
+  }
+  .slip__title { font-family: var(--display); font-size: var(--step-1); font-weight: 500; }
+  .slip__meta { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; opacity: 0.75; }
+  .slip__body { padding: clamp(1.5rem, 3vw, 2.25rem); }
+
+  .field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  label { font-family: var(--mono); font-size: var(--step--1); color: var(--ink); letter-spacing: 0.01em; }
+  input, select, textarea {
+    font-family: var(--body); font-size: var(--step-0); color: var(--ink);
+    background: var(--paper); border: 1px solid var(--hairline-strong); border-radius: 3px;
+    padding: 0.7em 0.85em; width: 100%;
+  }
+  textarea { resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--blue); outline-offset: 1px; }
+  .slip__submit { margin-top: 0.5rem; width: 100%; justify-content: center; }
+  .slip__hint { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin: 0.85rem 0 0; text-align: center; }
+
+  /* ---- stamped info panel ---- */
+  .aside { display: flex; flex-direction: column; gap: 1.5rem; }
+  .stamp {
+    border: 1px solid var(--ink); border-radius: 4px; padding: 1.5rem; background: var(--paper);
+    box-shadow: 4px 4px 0 var(--hairline);
+  }
+  .stamp__label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--blue-ink); margin: 0 0 1.25rem; }
+  .stamp__dl { margin: 0; display: grid; gap: 1rem; }
+  .stamp__dl > div { display: grid; gap: 0.25rem; }
+  .stamp__dl dt { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .stamp__dl dd { margin: 0; line-height: 1.45; }
+
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .step { display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; row-gap: 0.1rem; padding-block: 1rem; border-top: 1px solid var(--hairline); align-items: baseline; }
+  .step__n {
+    grid-row: 1 / span 2; font-family: var(--mono); font-size: var(--step--1); font-weight: 500;
+    color: var(--blue); border: 1px solid var(--blue); border-radius: 50%;
+    width: 1.9em; height: 1.9em; display: grid; place-items: center; align-self: start;
+  }
+  .step__t { font-weight: 500; }
+  .step__d { color: var(--muted); font-size: var(--step--1); }
+
+  @media (max-width: 820px) { .con__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .field-row { grid-template-columns: 1fr; } }
+</style>
+
+<script is:inline define:vars={{ email: site.email }}>
+  const form = document.getElementById('enquiry');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const name = (f.get('name') || '').toString().trim();
+    const interest = (f.get('interest') || '').toString();
+    const subject = `Enquiry — ${interest}${name ? ` — ${name}` : ''}`;
+    const body = [
+      `Name: ${f.get('name') || ''}`,
+      `Phone: ${f.get('phone') || ''}`,
+      `Email: ${f.get('email') || ''}`,
+      `Interested in: ${interest}`,
+      '',
+      (f.get('message') || '').toString(),
+    ].join('\n');
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+import services from '../data/services.json';
+
+// short domain codes keyed to each core service (order matches services.core)
+const codes = ['RSCH', 'CONS', 'LAB', 'TRN', 'EVT', 'INTP', 'PAT', 'MOU', 'DOM'];
+const cells = services.core.map((s, i) => ({ ...s, code: codes[i] ?? '—' }));
+const chips = ['Lab setup', 'Faculty training', 'Research & patents', 'Placement support', 'MoU tie-ups'];
+---
+<Layout current="/services" title="Services" description="Consultancy that builds capability — lab setup, faculty training, research guidance and placement support for institutes and industry.">
+  <!-- spec-sheet masthead -->
+  <section class="wrap masthead spec-head">
+    <p class="masthead__kicker">Services · institutes &amp; industry</p>
+    <h1 class="masthead__title spec-head__title">Consultancy that builds capability<span class="blue">.</span></h1>
+    <ul class="tags spec-head__tags" data-anim>
+      {chips.map((c) => <li class="tag">{c}</li>)}
+    </ul>
+  </section>
+
+  <!-- capability matrix -->
+  <section class="wrap spec">
+    <div class="spec__band">
+      <span class="spec__band-label">Capabilities</span>
+      <span class="spec__band-note">{String(cells.length).padStart(2, '0')} engagements · keyed by domain</span>
+    </div>
+    <ol class="matrix">
+      {cells.map((s) => (
+        <li class="mcell" data-anim>
+          <span class="mcell__code">{s.code}</span>
+          <h2 class="mcell__t">{s.title}</h2>
+          <p class="mcell__d">{s.desc}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- matrix CTA: spec footer row -->
+  <section class="wrap">
+    <div class="spec-cta" data-anim>
+      <div class="spec-cta__main">
+        <span class="mcell__code">EXT</span>
+        <div>
+          <h2 class="spec-cta__t">Industry lab setup &amp; external support</h2>
+          <p class="spec-cta__d">Support that extends beyond the core engagements — including industry lab setup. <span class="needs">[NEEDS: full list of "other external services" was truncated on the source page]</span></p>
+        </div>
+      </div>
+      <a href="/contact" class="btn btn--blue">Discuss a partnership →</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---- masthead ---- */
+  .spec-head { border-bottom: 1px solid var(--hairline); }
+  .spec-head__title { max-width: 14ch; }
+  .spec-head__tags { margin-top: 1.75rem; }
+
+  /* ---- capability matrix ---- */
+  .spec { padding-block: clamp(3rem, 6vw, 5rem); }
+  .spec__band {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem 1.5rem;
+    flex-wrap: wrap; margin-bottom: 1.5rem;
+  }
+  .spec__band-label { font-family: var(--display); font-size: var(--step-2); }
+  .spec__band-note { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); letter-spacing: 0.02em; }
+
+  .matrix {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--hairline-strong); border-left: 1px solid var(--hairline-strong);
+  }
+  .mcell {
+    border-right: 1px solid var(--hairline-strong); border-bottom: 1px solid var(--hairline-strong);
+    padding: 1.5rem; min-height: 12rem; transition: background 0.2s ease;
+  }
+  .mcell:hover { background: var(--paper-2); }
+  .mcell:hover .mcell__code { color: var(--blue); border-color: var(--blue); }
+  .mcell__code {
+    display: inline-block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em;
+    color: var(--muted); border: 1px solid var(--hairline-strong); border-radius: 2px;
+    padding: 0.25em 0.5em; transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .mcell__t { font-size: var(--step-1); margin: 1rem 0 0.6rem; }
+  .mcell__d { color: var(--muted); margin: 0; line-height: 1.55; font-size: var(--step-0); }
+
+  /* ---- matrix CTA ---- */
+  .spec-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem;
+    flex-wrap: wrap; padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 2px solid var(--ink);
+  }
+  .spec-cta__main { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; max-width: 60ch; }
+  .spec-cta__t { font-size: var(--step-2); margin: 0 0 0.6rem; }
+  .spec-cta__d { color: var(--muted); margin: 0; line-height: 1.5; }
+
+  @media (max-width: 860px) { .matrix { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .matrix { grid-template-columns: 1fr; } .mcell { min-height: 0; } }
+</style>
